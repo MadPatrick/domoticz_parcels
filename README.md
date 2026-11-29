@@ -9,8 +9,8 @@ The PostNL part started as a port of the Toon app [postnl](https://github.com/To
 
 **Version 1.2.1.** Feedback and ideas are very welcome, see [Feedback](#feedback).
 
-> **Note on the name.** The plugin started as a PostNL-only plugin, which is why the repository
-> and the internal plugin key are still called `PostNL`. The key is kept on purpose: Domoticz
+> **Note on the name.** The plugin started as a PostNL-only plugin. The repository was renamed
+> from `domoticz_postnl` to `domoticz_parcels`; the internal plugin key is still called `PostNL`. The key is kept on purpose: Domoticz
 > links your existing hardware and devices to it, so existing installations keep working
 > without any action. See [Upgrading from an older version](#upgrading-from-an-older-version).
 
@@ -61,7 +61,7 @@ is set separately with the **"Device text language"** setting (English or Dutch)
 1. Clone (or copy) this repository into the Domoticz `plugins` folder, for example:
    ```bash
    cd /home/pi/domoticz/plugins
-   git clone https://github.com/MadPatrick/domoticz_postnl.git PackageTracking
+   git clone https://github.com/MadPatrick/domoticz_parcels.git PackageTracking
    ```
 2. Restart Domoticz (required so the plugin is detected):
    ```bash
@@ -78,7 +78,10 @@ is set separately with the **"Device text language"** setting (English or Dutch)
 
 ## Upgrading from an older version
 
-- Just update the plugin folder (`git pull`) and restart Domoticz. Your hardware, devices,
+- Just update the plugin folder (`git pull`) and restart Domoticz. The old repository URL
+  (`domoticz_postnl`) is redirected by GitHub, so `git pull` keeps working; optionally point the
+  clone to the new URL with
+  `git remote set-url origin https://github.com/MadPatrick/domoticz_parcels.git`. Your hardware, devices,
   settings and dashboard keep working: the plugin key is still `PostNL`.
 - The name of the plugin folder does not matter to Domoticz. An existing folder called
   `PostNL` can stay as it is.

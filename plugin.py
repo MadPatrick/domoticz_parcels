@@ -1,5 +1,5 @@
 """
-<plugin key="PostNL" name="Package Tracking" author="MadPatrick" version="1.2.1" externallink="https://github.com/MadPatrick/domoticz_postnl">
+<plugin key="PostNL" name="Package Tracking" author="MadPatrick" version="1.2.1" externallink="https://github.com/MadPatrick/domoticz_parcels">
     <description>
         <h2>Package Tracking</h2>
         <p><strong>Version:</strong> 1.2.1</p>
