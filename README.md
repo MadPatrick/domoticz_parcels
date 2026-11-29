@@ -1,13 +1,18 @@
-# Domoticz PostNL, DHL & DPD Package Tracking plugin
+# Domoticz Package Tracking plugin (PostNL, DHL & DPD)
 
-A port of the Toon app [postnl](https://github.com/ToonSoftwareCollective/postnl)
-(ToonSoftwareCollective) to a Domoticz Python plugin. It logs in to your PostNL account,
-your My DHL account and/or your myDPD account and shows incoming and sent shipments (Track & Trace) as Domoticz
-devices.
+A Domoticz Python plugin that logs in to your PostNL account, your My DHL account and/or your
+myDPD account and shows incoming and sent parcels (Track & Trace) as Domoticz devices. Parcels
+from all configured carriers are combined in the same devices.
 
-**Version 1.1.0** - adds DHL (DHL eCommerce NL / DHL Parcel, via your My DHL account at
-[my.dhlecommerce.nl](https://my.dhlecommerce.nl)). Feedback and ideas are very welcome, see
-[Feedback](#feedback).
+The PostNL part started as a port of the Toon app [postnl](https://github.com/ToonSoftwareCollective/postnl)
+(ToonSoftwareCollective); DHL was added in version 1.1.0 and DPD in version 1.2.0.
+
+**Version 1.2.1.** Feedback and ideas are very welcome, see [Feedback](#feedback).
+
+> **Note on the name.** The plugin started as a PostNL-only plugin, which is why the repository
+> and the internal plugin key are still called `PostNL`. The key is kept on purpose: Domoticz
+> links your existing hardware and devices to it, so existing installations keep working
+> without any action. See [Upgrading from an older version](#upgrading-from-an-older-version).
 
 ## What you get
 
@@ -56,20 +61,30 @@ is set separately with the **"Device text language"** setting (English or Dutch)
 1. Clone (or copy) this repository into the Domoticz `plugins` folder, for example:
    ```bash
    cd /home/pi/domoticz/plugins
-   git clone https://github.com/MadPatrick/domoticz_postnl.git PostNL
+   git clone https://github.com/MadPatrick/domoticz_postnl.git PackageTracking
    ```
 2. Restart Domoticz (required so the plugin is detected):
    ```bash
    sudo systemctl restart domoticz
    ```
 3. In Domoticz go to **Setup -> Hardware** and add new hardware of the type
-   **PostNL, DHL & DPD Package Tracking**.
+   **Package Tracking**.
 4. Enter your PostNL e-mail address and password, your My DHL e-mail address and
    password and/or your myDPD e-mail address and password, choose a poll interval (default 60 minutes),
    how many days delivered packages should stay visible (default 2), the language for the
    device text, and optionally your own text for "nothing delivered" - then save.
 5. The 5 devices appear under **Setup -> Devices** (you may need to use the "add" filter
    first) - put them on your dashboard.
+
+## Upgrading from an older version
+
+- Just update the plugin folder (`git pull`) and restart Domoticz. Your hardware, devices,
+  settings and dashboard keep working: the plugin key is still `PostNL`.
+- The name of the plugin folder does not matter to Domoticz. An existing folder called
+  `PostNL` can stay as it is.
+- Do **not** delete the hardware and add it again just because of the new name: that creates
+  new devices with new IDX numbers, so dashboards, scripts and Dashticz blocks that point to
+  the old devices would have to be changed.
 
 ## DHL
 
@@ -127,7 +142,7 @@ the myDPD app. If PostNL, DHL or DPD change their login
 - **Refresh token.** After the first successful login a refresh token is remembered (stored in
   the Domoticz plugin configuration, not in a separate file), so that not every update needs a
   full login.
-- The HTTP calls to PostNL are made synchronously (via `requests`) during the heartbeat tick on
+- The HTTP calls to the carriers are made synchronously (via `requests`) during the heartbeat tick on
   which the update runs; this usually takes a few seconds.
 
 ## Troubleshooting
@@ -137,6 +152,14 @@ messages (login steps, HTTP status codes). Errors are prefixed with the carrier
 (`PostNL update failed: ...` / `DHL update failed: ...` / `DPD update failed: ...`). On repeated login errors: log in manually at
 jouw.postnl.nl to check whether PostNL asks for a CAPTCHA or 2FA, which this non-interactive
 flow cannot handle.
+
+## Tests
+
+The header and import checks run without Domoticz:
+
+```bash
+python3 -m unittest discover -s tests
+```
 
 ## Feedback
 

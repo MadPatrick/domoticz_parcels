@@ -1,0 +1,6 @@
+# Python bytecode cache (created by Domoticz when it loads the plugin)
+__pycache__/
+*.py[cod]
+
+# Local test leftovers
+.pytest_cache/

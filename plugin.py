@@ -1,10 +1,10 @@
 """
-<plugin key="PostNL" name="Package Tracking" author="patrick" version="1.2.0" externallink="https://github.com/MadPatrick/domoticz_postnl">
+<plugin key="PostNL" name="Package Tracking" author="MadPatrick" version="1.2.1" externallink="https://github.com/MadPatrick/domoticz_postnl">
     <description>
         <h2>Package Tracking</h2>
-        <p><strong>Version:</strong> 1.2.0</p>
-        <p>Shows incoming and outgoing PostNL, DHL and DPD shipments (Track &amp; Trace) from your PostNL, My DHL and/or myDPD account.</p>
-        <p>PostNL part ported from the Toon app <i>postnl</i> (ToonSoftwareCollective) to a Domoticz plugin.</p>
+        <p><strong>Version:</strong> 1.2.1</p>
+        <p>Shows incoming and outgoing parcels from PostNL, DHL and DPD (Track &amp; Trace) from your PostNL, My DHL and/or myDPD account.</p>
+        <p>Supported carriers: PostNL, DHL (eCommerce NL) and DPD (Netherlands). The PostNL part is ported from the Toon app <i>postnl</i> (ToonSoftwareCollective) to a Domoticz plugin.</p>
         <h3>Requirements</h3>
         <ul style="list-style-type:square">
             <li>A PostNL account (jouw.postnl.nl), a My DHL account (my.dhlecommerce.nl) and/or a myDPD account (the myDPD app / dpdgroup.com). Fill in at least one.</li>
@@ -41,6 +41,9 @@
     </params>
 </plugin>
 """
+# The plugin key "PostNL" is kept on purpose: Domoticz links existing hardware and
+# devices to this key, so changing it would orphan them. The plugin itself is the
+# carrier-neutral "Package Tracking" plugin.
 import base64
 import datetime
 import hashlib
